@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React from "react";
 import { useRouter } from "next/navigation";
-import {axios} from "axios";
+// import {axios} from "axios";
 
 
 
@@ -20,6 +20,7 @@ export default function SignupPage() {
 
   }
 
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white">
       <h1 className="text-4xl font-bold mb-4">Sign Up</h1>
@@ -34,6 +35,7 @@ export default function SignupPage() {
             name="username"
             className="w-full px-3 py-2 border rounded"
             required
+            placeholder="Enter your username"
             value={user.username}
             onChange= {(e) => setUser({...user , username: e.target.value})}
           />
@@ -48,6 +50,7 @@ export default function SignupPage() {
             name="email"
             className="w-full px-3 py-2 border rounded"
             required
+            placeholder="Enter your email"
             value={user.email}
             onChange= {(e) => setUser({...user , email: e.target.value})}
           />
@@ -60,12 +63,16 @@ export default function SignupPage() {
             type="password"
             id="password"
             name="password"
+            placeholder="Enter your password"
+            value={user.password}
+            onChange= {(e) => setUser({...user , password: e.target.value})}
             className="w-full px-3 py-2 border rounded"
             required
           />
         </div>
         <button
           type="submit"
+          onClick = {onSignup}
           className="w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-200"
         >
           Sign Up

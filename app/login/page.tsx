@@ -3,19 +3,20 @@
 import Link from "next/link";
 import React from "react";
 import { useRouter } from "next/navigation";
-import {axios} from "axios";
-
+// import {axios} from "axios";
+import { useState } from "react";
 
 
 export default function LoginPage() {
   const [user , setUser] = React.useState({
+    // setuser is responsible for updating the state of the user object when the input fields change
     email: "",
     password: ""
   });
 
   const router = useRouter();
 
-  const onSignup = async () => {
+  const onLogin = async () => {
 
   }
 
@@ -51,9 +52,10 @@ export default function LoginPage() {
         </div>
         <button
           type="submit"
+          onClick = {onLogin}
           className="w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-200"
         >
-          Sign Up
+          Log In
         </button>
       </form>
       <p className="mt-4">
