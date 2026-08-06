@@ -2,9 +2,6 @@
 
 import Link from "next/link";
 import React from "react";
-import { useRouter } from "next/navigation";
-// import {axios} from "axios";
-import { useState } from "react";
 
 
 export default function LoginPage() {
@@ -13,8 +10,6 @@ export default function LoginPage() {
     email: "",
     password: ""
   });
-
-  const router = useRouter();
 
   const onLogin = async () => {
 
