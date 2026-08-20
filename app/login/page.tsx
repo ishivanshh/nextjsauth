@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import React from "react";
-import {useRouter} from "next/navigation";
-import {toast} from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import { toast } from "react-hot-toast";
 import axios from "axios";
 
 export default function LoginPage() {
-  const router =useRouter();
+  const router = useRouter();
 
-  const [user , setUser] = React.useState({
+  const [user, setUser] = React.useState({
     // setuser is responsible for updating the state of the user object when the input fields change
     email: "",
     password: ""
@@ -16,11 +16,11 @@ export default function LoginPage() {
 
   const buttonDisabled = user.email.length === 0 || user.password.length === 0;
   const [loading, setLoading] = React.useState(false);
-  
+
   const onLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    try{
+    try {
       setLoading(true);
       const response = await axios.post("/api/users/login", user);
       console.log("Login Success", response.data);
@@ -29,7 +29,7 @@ export default function LoginPage() {
         router.push("/profile");
       }
     } catch (error: unknown) {
-      console.log("Login failed", error); 
+      console.log("Login failed", error);
       if (axios.isAxiosError(error)) {
         toast.error(error.response?.data?.error || "Login failed");
       } else {
@@ -55,21 +55,21 @@ export default function LoginPage() {
             className="w-full px-3 py-2 border rounded text-black"
             required
             value={user.email}
-            onChange= {(e) => setUser({...user , email: e.target.value})}
+            onChange={(e) => setUser({ ...user, email: e.target.value })}
           />
         </div>
         <div className="mb-4">
           <label htmlFor="password" className="block text-gray-700 font-bold mb-2">
-            Password      
-    </label>  
-      <input
+            Password
+          </label>
+          <input
             type="password"
             id="password"
             name="password"
             className="w-full px-3 py-2 border rounded text-black"
             required
             value={user.password}
-            onChange= {(e) => setUser({...user , password: e.target.value})}
+            onChange={(e) => setUser({ ...user, password: e.target.value })}
           />
         </div>
         <button

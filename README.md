@@ -1,17 +1,29 @@
-# NEXT JS AUTH VERIFICATION
+# NEXT JS - FULL STACK FRAMWORK
+ - framwork : strict rules
 
-## TECH STACK USING 
-1. NEXTJS = FULL STACK FRAMEWORK 
-2. MAIL SENDING = MAILTRAP
-3. DATABASE = MongoaDB
-4. DESIGN = EXCELIDRAW
+## we are creating nextjs authentication which includes
 
-### DESIGN 
+1. signup , login , profile page
+2. mailsending : mailtrap
+3. database : mongoDB
+4. excelindraw : design
 
-SIGNUP PAGE - LOGIN PAGE - PROFILE SECTION)(RESETPASSWORD)
+### Points related to nextjs
 
-- npm create-next-app@latest
-- npm i (required dependencies)
+file structure
+``` 
+{
+app -> api(backend) -> users -> login -> route.ts 
+    -> login -> page.tsx(all frontend files will be page.tsx) only folder will be different.
 
+dbconfig -> database
+models 
+helpers
+.env 
+proxy.ts -> middleare
+}
+```
 
-> Server Components execute exclusively on the server to handle data fetching and layout, while Client Components run primarily in the browser to handle user interactivity and state. In Next.js (App Router), all components are Server Components by default to optimize performance, and you must explicitly define Client Components using the "use client" directive
+> npx create-next-app@latest
+
+> npm i axios bcryptjs jsonwebtoken nextmailer react-hot-toost mongoose

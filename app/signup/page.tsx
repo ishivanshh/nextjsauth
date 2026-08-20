@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import React from "react";
-import {useRouter} from "next/navigation";
-import {toast} from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import toast, { Toaster } from 'react-hot-toast';
 import axios from "axios";
+
+const notify = () => toast.success("Signup successfully ✅");
 
 export default function SignupPage() {
 
   // creating router
   const router = useRouter();
 
-  const [user , setUser] = React.useState({
+  const [user, setUser] = React.useState({
     username: "",
     email: "",
     password: ""
@@ -66,7 +68,7 @@ export default function SignupPage() {
             required
             placeholder="Enter your username"
             value={user.username}
-            onChange= {(e) => setUser({...user , username: e.target.value})}
+            onChange={(e) => setUser({ ...user, username: e.target.value })}
           />
         </div>
         <div className="mb-4">
@@ -81,25 +83,26 @@ export default function SignupPage() {
             required
             placeholder="Enter your email"
             value={user.email}
-            onChange= {(e) => setUser({...user , email: e.target.value})}
+            onChange={(e) => setUser({ ...user, email: e.target.value })}
           />
         </div>
         <div className="mb-4">
           <label htmlFor="password" className="block text-gray-700 font-bold mb-2">
-            Password      
-    </label>  
-      <input
+            Password
+          </label>
+          <input
             type="password"
             id="password"
             name="password"
             placeholder="Enter your password"
             value={user.password}
-            onChange= {(e) => setUser({...user , password: e.target.value})}
+            onChange={(e) => setUser({ ...user, password: e.target.value })}
             className="w-full px-3 py-2 border rounded text-black"
             required
           />
         </div>
         <button
+          onClick={notify}
           type="submit"
           disabled={buttonDisabled || loading}
           className="w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
