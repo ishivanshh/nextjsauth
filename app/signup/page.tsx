@@ -19,10 +19,12 @@ export default function SignupPage() {
     password: ""
   });
 
+  // button is disabbled if any of the above field is empty
   const buttonDisabled =
     user.email.length === 0 ||
     user.password.length === 0 ||
     user.username.length === 0;
+    
   const [loading, setLoading] = React.useState(false);
 
   const onSignup = async (event: React.FormEvent<HTMLFormElement>) => {

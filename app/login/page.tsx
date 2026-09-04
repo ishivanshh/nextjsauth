@@ -15,6 +15,7 @@ export default function LoginPage() {
   });
 
   const buttonDisabled = user.email.length === 0 || user.password.length === 0;
+
   const [loading, setLoading] = React.useState(false);
 
   const onLogin = async (event: React.FormEvent<HTMLFormElement>) => {
