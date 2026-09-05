@@ -27,3 +27,5 @@ proxy.ts -> middleare
 > npx create-next-app@latest
 
 > npm i axios bcryptjs jsonwebtoken nextmailer react-hot-toost mongoose
+
+mailtrap / nodemailer
